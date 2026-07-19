@@ -1,101 +1,11 @@
 
-# Create an attractive README file with embedded SVG animations and formatting
-# Since we can't use external images easily, we'll create inline SVG animations
+# Create an attractive README with animated GIFs (using external image URLs that work on GitHub)
+# and rich formatting - no inline SVG animations since GitHub strips them
 
 readme_content = """<div align="center">
 
-<!-- Animated Header Banner -->
-<svg width="100%" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <!-- Gradient Background -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0f0c29;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#302b63;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#24243e;stop-opacity:1" />
-    </linearGradient>
-    
-    <!-- Glow Filter -->
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    
-    <!-- Animated Gradient for Text -->
-    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#00d2ff">
-        <animate attributeName="stop-color" values="#00d2ff;#3a7bd5;#00d2ff" dur="4s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="50%" style="stop-color:#3a7bd5">
-        <animate attributeName="stop-color" values="#3a7bd5;#00d2ff;#3a7bd5" dur="4s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" style="stop-color:#00d2ff">
-        <animate attributeName="stop-color" values="#00d2ff;#3a7bd5;#00d2ff" dur="4s" repeatCount="indefinite" />
-      </stop>
-    </linearGradient>
-  </defs>
-  
-  <!-- Background -->
-  <rect width="100%" height="100%" fill="url(#bgGrad)" rx="15"/>
-  
-  <!-- Animated Particles/Circuits -->
-  <g opacity="0.3">
-    <circle cx="100" cy="50" r="2" fill="#00d2ff">
-      <animate attributeName="cy" values="50;150;50" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="700" cy="150" r="2" fill="#3a7bd5">
-      <animate attributeName="cy" values="150;50;150" dur="5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="300" cy="30" r="1.5" fill="#00d2ff">
-      <animate attributeName="cx" values="300;500;300" dur="7s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="500" cy="170" r="1.5" fill="#3a7bd5">
-      <animate attributeName="cx" values="500;300;500" dur="8s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-  
-  <!-- Connection Lines -->
-  <g stroke="#00d2ff" stroke-width="0.5" opacity="0.2">
-    <line x1="100" y1="50" x2="300" y2="30">
-      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
-    </line>
-    <line x1="300" y1="30" x2="500" y2="170">
-      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="4s" repeatCount="indefinite"/>
-    </line>
-    <line x1="500" y1="170" x2="700" y2="150">
-      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3.5s" repeatCount="indefinite"/>
-    </line>
-  </g>
-  
-  <!-- Title -->
-  <text x="400" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="bold" fill="url(#textGrad)" filter="url(#glow)">
-    🤖 Multi-Provider AI Chatbot
-  </text>
-  <text x="400" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a0a0c0">
-    19 Providers · One Interface · Zero Downtime
-  </text>
-  
-  <!-- Animated Underline -->
-  <rect x="250" y="135" width="300" height="2" fill="#00d2ff" opacity="0.6">
-    <animate attributeName="width" values="0;300;0" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="x" values="400;250;400" dur="4s" repeatCount="indefinite"/>
-  </rect>
-  
-  <!-- Status Badge Animation -->
-  <g transform="translate(400, 165)">
-    <rect x="-60" y="-12" width="120" height="24" rx="12" fill="none" stroke="#00d2ff" stroke-width="1.5" opacity="0.8">
-      <animate attributeName="stroke-dasharray" values="0,240;240,0;0,240" dur="3s" repeatCount="indefinite"/>
-    </rect>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" fill="#00d2ff">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-      ⚡ PRODUCTION READY
-    </text>
-  </g>
-</svg>
+<!-- Animated Header using GitHub-compatible approach -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=🤖%20Multi-Provider%20AI%20Chatbot&fontSize=40&fontColor=00d2ff&animation=fadeIn&fontAlignY=35&desc=19%20Providers%20·%20One%20Interface%20·%20Zero%20Downtime&descAlignY=55&descSize=18" alt="Header Banner" />
 
 <br>
 
@@ -105,15 +15,16 @@ readme_content = """<div align="center">
   <img src="https://img.shields.io/badge/Providers-19-00d2ff?style=for-the-badge&logo=cloud&logoColor=white" alt="19 Providers">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">
+  <img src="https://img.shields.io/badge/Architecture-Production%20Ready-ff6b6b?style=for-the-badge" alt="Production Ready">
 </p>
 
+<!-- Typing Animation -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=00D2FF&center=true&vCenter=true&width=600&lines=Automatic+Failover;Circuit+Breaker+Pattern;Health+Monitoring;Exponential+Backoff;19+AI+Providers+Unified" alt="Typing Animation" />
+
+<br><br>
+
 <!-- Animated Divider -->
-<svg width="100%" height="30" viewBox="0 0 800 30" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="15" x2="800" y2="15" stroke="#302b63" stroke-width="1"/>
-  <circle cx="0" cy="15" r="3" fill="#00d2ff">
-    <animate attributeName="cx" values="0;800" dur="3s" repeatCount="indefinite"/>
-  </circle>
-</svg>
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Divider" />
 
 </div>
 
@@ -554,26 +465,16 @@ chatbot_runnable = RunnableLambda(_invoke)
 <div align="center">
 
 <!-- Animated Footer -->
-<svg width="100%" height="80" viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#0f0c29"/>
-      <stop offset="100%" style="stop-color:#24243e"/>
-    </linearGradient>
-  </defs>
-  <rect width="100%" height="100%" fill="url(#footerGrad)" rx="10"/>
-  <text x="400" y="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#a0a0c0">
-    Built with 💙 for resilient AI infrastructure
-  </text>
-  <text x="400" y="58" text-anchor="middle" font-family="monospace" font-size="11" fill="#00d2ff" opacity="0.7">
-    <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" repeatCount="indefinite"/>
-    19 Providers · Automatic Failover · Circuit Breaker · Health Monitoring
-  </text>
-</svg>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer&text=Built%20with%20💙%20for%20resilient%20AI%20infrastructure&fontSize=16&fontColor=a0a0c0&fontAlignY=65" alt="Footer Banner" />
 
-<br><br>
+<br>
 
 **⭐ Star this repo if it helps you build resilient AI systems!**
+
+<br>
+
+<!-- Activity Graph -->
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=yourusername&theme=react-dark&hide_border=true&area=true" width="100%" alt="Activity Graph" />
 
 </div>
 """
