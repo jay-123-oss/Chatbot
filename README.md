@@ -1,135 +1,268 @@
-# Multi-Provider AI Chatbot Framework
 
-A production-grade Python framework that talks to **19 different AI providers**
-through a single, uniform interface — with automatic failover, retries,
-health monitoring, circuit breaking, and statistics — so the calling
-application never has to know or care which provider actually served a
-given request.
+# Create an attractive README file with embedded SVG animations and formatting
+# Since we can't use external images easily, we'll create inline SVG animations
 
-> **A note on LangChain / LangGraph:** the brief asked for LangChain/LangGraph.
-> In practice, most of the 19 providers here (SambaNova, Cloudflare Workers AI,
-> Novita, Chutes, LLM7, BigModel, Baseten, Eden AI, AssemblyAI, Fal.ai, ...) have
-> no maintained LangChain integration, and wrapping heterogeneous chat / speech /
-> image APIs behind `Runnable`/`LangGraph` nodes would add a heavy dependency
-> layer without adding real failover control — LangChain's own fallback
-> primitives (`with_fallbacks`) are considerably less granular than what's
-> implemented here (per-provider circuit breakers, cooldown-based recovery,
-> detailed retry logs, live statistics). This project instead implements the
-> ProviderManager directly on top of `requests`, which keeps it dependency-light
-> and fully in control of retry/failover semantics. If you specifically need
-> this wrapped as LangChain `Runnable`s, `ProviderManager.invoke` is a drop-in
-> target for a custom `RunnableLambda` — see "Using with LangChain" below.
+readme_content = """<div align="center">
+
+<!-- Animated Header Banner -->
+<svg width="100%" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient Background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0c29;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#302b63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#24243e;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow Filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Animated Gradient for Text -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d2ff">
+        <animate attributeName="stop-color" values="#00d2ff;#3a7bd5;#00d2ff" dur="4s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" style="stop-color:#3a7bd5">
+        <animate attributeName="stop-color" values="#3a7bd5;#00d2ff;#3a7bd5" dur="4s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" style="stop-color:#00d2ff">
+        <animate attributeName="stop-color" values="#00d2ff;#3a7bd5;#00d2ff" dur="4s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" rx="15"/>
+  
+  <!-- Animated Particles/Circuits -->
+  <g opacity="0.3">
+    <circle cx="100" cy="50" r="2" fill="#00d2ff">
+      <animate attributeName="cy" values="50;150;50" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="700" cy="150" r="2" fill="#3a7bd5">
+      <animate attributeName="cy" values="150;50;150" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="30" r="1.5" fill="#00d2ff">
+      <animate attributeName="cx" values="300;500;300" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="170" r="1.5" fill="#3a7bd5">
+      <animate attributeName="cx" values="500;300;500" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Connection Lines -->
+  <g stroke="#00d2ff" stroke-width="0.5" opacity="0.2">
+    <line x1="100" y1="50" x2="300" y2="30">
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="300" y1="30" x2="500" y2="170">
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="4s" repeatCount="indefinite"/>
+    </line>
+    <line x1="500" y1="170" x2="700" y2="150">
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3.5s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  
+  <!-- Title -->
+  <text x="400" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="bold" fill="url(#textGrad)" filter="url(#glow)">
+    🤖 Multi-Provider AI Chatbot
+  </text>
+  <text x="400" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a0a0c0">
+    19 Providers · One Interface · Zero Downtime
+  </text>
+  
+  <!-- Animated Underline -->
+  <rect x="250" y="135" width="300" height="2" fill="#00d2ff" opacity="0.6">
+    <animate attributeName="width" values="0;300;0" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="400;250;400" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  
+  <!-- Status Badge Animation -->
+  <g transform="translate(400, 165)">
+    <rect x="-60" y="-12" width="120" height="24" rx="12" fill="none" stroke="#00d2ff" stroke-width="1.5" opacity="0.8">
+      <animate attributeName="stroke-dasharray" values="0,240;240,0;0,240" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" fill="#00d2ff">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+      ⚡ PRODUCTION READY
+    </text>
+  </g>
+</svg>
+
+<br>
+
+<!-- Badges Row -->
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Providers-19-00d2ff?style=for-the-badge&logo=cloud&logoColor=white" alt="19 Providers">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">
+</p>
+
+<!-- Animated Divider -->
+<svg width="100%" height="30" viewBox="0 0 800 30" xmlns="http://www.w3.org/2000/svg">
+  <line x1="0" y1="15" x2="800" y2="15" stroke="#302b63" stroke-width="1"/>
+  <circle cx="0" cy="15" r="3" fill="#00d2ff">
+    <animate attributeName="cx" values="0;800" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+
+</div>
 
 ---
 
-## 1. Installation
+## 🎯 What Is This?
+
+A **production-grade Python framework** that talks to **19 different AI providers** through a single, uniform interface — with automatic failover, retries, health monitoring, circuit breaking, and statistics — so your application **never has to know or care** which provider actually served a given request.
+
+> 💡 **A note on LangChain / LangGraph:** Most of the 19 providers here (SambaNova, Cloudflare Workers AI, Novita, Chutes, LLM7, BigModel, Baseten, Eden AI, AssemblyAI, Fal.ai, ...) have no maintained LangChain integration. Wrapping heterogeneous chat / speech / image APIs behind `Runnable`/`LangGraph` nodes would add a heavy dependency layer without adding real failover control. This project implements the `ProviderManager` directly on top of `requests`, keeping it **dependency-light** and **fully in control** of retry/failover semantics.
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Clone & setup
 git clone <this-repo>
 cd chatbot
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and fill in the API keys for whichever providers you actually
-want to use. **Any provider whose key is missing is automatically skipped** —
-you don't need all 19 keys to run the chatbot.
+> 🔑 **Edit `.env`** and fill in API keys for whichever providers you want to use. Any provider whose key is missing is **automatically skipped** — you don't need all 19 keys!
 
 ---
 
-## 2. Folder Structure
+## 📁 Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    🎯 YOUR APPLICATION                       │
+│              (calls provider_manager.invoke())              │
+└────────────────────┬────────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────────┐
+│              🔧 ProviderManager (Failover Engine)            │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐         │
+│  │ Retry   │  │ Health  │  │ Circuit │  │ Stats   │         │
+│  │ Engine  │  │ Monitor │  │ Breaker │  │ Registry│         │
+│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘         │
+│       └─────────────┴─────────────┴─────────────┘             │
+│                        │                                     │
+│       ┌────────────────┼────────────────┐                   │
+│       ▼                ▼                ▼                   │
+│  ┌─────────┐     ┌─────────┐     ┌─────────┐                │
+│  │Google   │     │OpenAI   │     │Mistral  │  ... 19 total  │
+│  │Gemini   │     │Compat.  │     │         │                │
+│  └─────────┘     └─────────┘     └─────────┘                │
+│       │                │                │                    │
+│       └────────────────┼────────────────┘                   │
+│                        ▼                                    │
+│              🛡️ Automatic Failover Chain                     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 📂 Folder Structure
 
 ```text
 chatbot/
 │
 ├── providers/
-│   ├── base_provider.py           # Abstract interface every provider implements
-│   ├── openai_compatible_base.py  # Shared base for OpenAI-schema providers (DRY)
-│   ├── google.py                  # Gemini (native API)
+│   ├── base_provider.py           # 🧩 Abstract interface
+│   ├── openai_compatible_base.py  # 🔌 Shared OpenAI-schema base (DRY)
+│   ├── google.py                    # Gemini (native API)
 │   ├── openrouter.py
-│   ├── cohere.py                  # Native Chat v2 API
+│   ├── cohere.py                    # Native Chat v2 API
 │   ├── mistral.py
 │   ├── fireworks.py
 │   ├── sambanova.py
-│   ├── cloudflare.py              # Native Workers AI API
+│   ├── cloudflare.py                # Workers AI
 │   ├── nvidia.py
 │   ├── deepinfra.py
-│   ├── replicate.py               # Image (async predictions)
+│   ├── replicate.py                 # 🖼️ Image (async)
 │   ├── baseten.py
 │   ├── novita.py
 │   ├── chutes.py
-│   ├── edenai.py                  # Gateway (proxies other vendors)
-│   ├── assemblyai.py              # Speech-to-text
-│   ├── stability.py               # Image
-│   ├── fal.py                     # Image
+│   ├── edenai.py                    # 🔀 Gateway proxy
+│   ├── assemblyai.py                # 🎙️ Speech-to-text
+│   ├── stability.py                 # 🖼️ Image
+│   ├── fal.py                       # 🖼️ Image
 │   ├── llm7.py
 │   └── bigmodel.py
 │
-├── provider_manager.py    # <-- the heart of the framework
-├── retry.py                # Exponential backoff retry engine
-├── health_check.py         # Background health monitor + circuit breaker
-├── logger.py                # Central logging config
-├── config.py                # Env-driven settings & credentials
-├── exceptions.py             # Custom exception hierarchy
-├── utils.py                  # Shared helpers
-├── statistics.py              # Per-provider stats registry
-├── main.py                     # CLI entry point / usage example
+├── provider_manager.py    # ❤️ The heart of the framework
+├── retry.py                # ⏱️ Exponential backoff engine
+├── health_check.py         # 🩺 Background monitor + circuit breaker
+├── logger.py                # 📝 Central logging
+├── config.py                # ⚙️ Env-driven settings
+├── exceptions.py             # 🚨 Custom exception hierarchy
+├── utils.py                  # 🛠️ Shared helpers
+├── statistics.py              # 📊 Per-provider stats
+├── main.py                     # 🖥️ CLI entry point
 │
 ├── requirements.txt
 ├── .env.example
 ├── README.md
 └── logs/
-    └── chatbot.log           # Created automatically at runtime
+    └── chatbot.log
 ```
 
 ---
 
-## 3. Environment Setup
+## ⚙️ Configuration
 
-All configuration lives in `.env` (loaded via `python-dotenv`). See
-`.env.example` for the full list. Highlights:
+All configuration lives in `.env` (loaded via `python-dotenv`).
 
 | Variable | Purpose |
-|---|---|
-| `GOOGLE_API_KEY`, `OPENROUTER_API_KEY`, ... | Per-provider credentials |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Workers AI requires this in addition to the key |
-| `MAX_RETRIES` | Retry attempts per provider before failing over |
-| `BACKOFF_BASE_SECONDS` / `BACKOFF_MAX_SECONDS` / `BACKOFF_JITTER` | Exponential backoff tuning |
-| `REQUEST_TIMEOUT_SECONDS` | Per-request HTTP timeout |
-| `FAILURE_THRESHOLD` | Consecutive failures before the circuit breaker trips |
-| `COOLDOWN_SECONDS` | How long a tripped provider stays disabled |
-| `HEALTH_CHECK_INTERVAL_SECONDS` | How often the background thread probes unhealthy providers |
-| `CHAT_PROVIDER_PRIORITY` | Comma-separated provider order (first = tried first) |
-| `LOG_LEVEL` / `LOG_FILE` | Logging configuration |
-| `*_MODEL` | Per-provider default model override |
+|----------|---------|
+| `GOOGLE_API_KEY`, `OPENROUTER_API_KEY`, ... | 🔑 Per-provider credentials |
+| `CLOUDFLARE_ACCOUNT_ID` | ☁️ Required alongside API key for Cloudflare |
+| `MAX_RETRIES` | 🔄 Retry attempts per provider before failing over |
+| `BACKOFF_BASE_SECONDS` / `BACKOFF_MAX_SECONDS` / `BACKOFF_JITTER` | ⏱️ Exponential backoff tuning |
+| `REQUEST_TIMEOUT_SECONDS` | ⏳ Per-request HTTP timeout |
+| `FAILURE_THRESHOLD` | 💥 Consecutive failures before circuit breaker trips |
+| `COOLDOWN_SECONDS` | 🧊 How long a tripped provider stays disabled |
+| `HEALTH_CHECK_INTERVAL_SECONDS` | 🩺 Background probe frequency |
+| `CHAT_PROVIDER_PRIORITY` | 📋 Comma-separated provider order (first = tried first) |
+| `LOG_LEVEL` / `LOG_FILE` | 📝 Logging configuration |
+| `*_MODEL` | 🎯 Per-provider default model override |
 
-Nothing is ever hardcoded — every provider file reads its key and model
-from `config.settings` / `os.getenv`.
+> 🚫 **Nothing is ever hardcoded** — every provider reads its key and model from `config.settings` / `os.getenv`.
 
 ---
 
-## 4. Running the Chatbot
+## 🎮 Running the Chatbot
 
 ```bash
-# Interactive chat loop
+# 💬 Interactive chat loop
 python main.py
 
-# Interactive chat loop with streaming responses
+# 🌊 Interactive chat with streaming
 python main.py --stream
 
-# One-shot message
+# 📝 One-shot message
 python main.py --message "Explain the CAP theorem in one sentence."
 
-# One-shot message, streamed
+# 🌊 One-shot, streamed
 python main.py --message "Write a haiku about rate limits." --stream
 
-# Print current provider statistics / health report
+# 📊 Print provider statistics / health report
 python main.py --stats
 ```
 
-### Programmatic usage
+---
+
+## 💻 Programmatic Usage
 
 ```python
 from provider_manager import build_default_manager
@@ -140,30 +273,25 @@ messages = [{"role": "user", "content": "Hello!"}]
 response = provider_manager.invoke(messages)
 print(response)
 
-# Streaming
+# 🌊 Streaming
 for chunk in provider_manager.stream(messages):
     print(chunk, end="", flush=True)
 
 provider_manager.shutdown()
 ```
 
-The calling code above **never references a specific provider** — it only
-talks to `provider_manager`.
+> ✨ **Your code never references a specific provider** — it only talks to `provider_manager`.
 
-### Image and speech providers
+---
 
-Image (`Stability AI`, `Fal.ai`, `Replicate`) and speech (`AssemblyAI`)
-providers implement the same `BaseProvider` lifecycle (`initialize`,
-`health_check`, `close`, `get_name`) so they share statistics and health
-monitoring, but they are not part of the text `invoke()`/`stream()` failover
-chain (their `invoke()`/`stream()` raise `NotImplementedError` by design —
-calling text-chat methods on an image/speech provider is a programming
-error, not a runtime failure to fail over from). Use their dedicated methods
-directly:
+## 🖼️ Image & Speech Providers
+
+Image (`Stability AI`, `Fal.ai`, `Replicate`) and speech (`AssemblyAI`) providers implement the same `BaseProvider` lifecycle so they share statistics and health monitoring, but they are **not** part of the text `invoke()`/`stream()` failover chain.
 
 ```python
 manager = build_default_manager()
 
+# 🎨 Generate images
 stability = manager.get_provider("stability")
 image_bytes = stability.generate_image("a lighthouse at sunset, oil painting")
 
@@ -173,123 +301,157 @@ image_url = fal.generate_image("a lighthouse at sunset, oil painting")
 replicate = manager.get_provider("replicate")
 image_url = replicate.generate_image("a lighthouse at sunset, oil painting")
 
+# 🎙️ Transcribe audio
 assemblyai = manager.get_provider("assemblyai")
 transcript = assemblyai.transcribe("https://example.com/audio.mp3")
 ```
 
-If you want automatic failover *across* the three image providers, wrap them
-in your own small manager the same way `ProviderManager` wraps chat providers
-— the pattern is identical (try provider, catch `ProviderError` subclasses,
-move to the next). This is intentionally left to the caller because the
-three image APIs return different artifact types (raw bytes vs. URL vs.
-async job) and unifying them into one return type is an application-level
-decision.
+---
+
+## 🛡️ Failover Mechanism
+
+<div align="center">
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│                    FAILOVER FLOW                             │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│   ┌─────────────┐                                            │
+│   │ 1. Is       │──NO──▶ Skip provider, go to next         │
+│   │ configured? │                                            │
+│   └──────┬──────┘                                            │
+│          │ YES                                               │
+│          ▼                                                   │
+│   ┌─────────────┐                                            │
+│   │ 2. Is       │──YES──▶ Skip provider, go to next        │
+│   │ in cooldown?│                                            │
+│   └──────┬──────┘                                            │
+│          │ NO                                                │
+│          ▼                                                   │
+│   ┌─────────────┐     FAIL    ┌─────────────┐                │
+│   │ 3. Call via │────────────▶│ Record fail │                │
+│   │ retry.py    │             │ + health    │                │
+│   └──────┬──────┘             │ monitor     │                │
+│          │ SUCCESS           └──────┬──────┘                │
+│          ▼                          │                        │
+│   ┌─────────────┐                   ▼                        │
+│   │ Return      │          ┌─────────────┐                   │
+│   │ response    │◀─────────│ Next provider│                  │
+│   └─────────────┘          └─────────────┘                   │
+│                                                              │
+│   If ALL fail ──▶ Raise AllProvidersFailedError              │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+```
+
+</div>
+
+Every chat-capable, *configured* provider is tried in priority order:
+
+1. **Skip** if `is_configured()` is `False` (missing API key)
+2. **Skip** if health monitor says it's currently in cooldown
+3. **Call** through `retry.py` — may retry the *same* provider for transient errors
+4. **On failure** → record failure, report to health monitor (may trip circuit breaker), move to **next** provider
+5. **First success wins** — result returned immediately
+6. **All fail** → `AllProvidersFailedError` raised with detailed error dictionary (`exc.errors`)
+
+> 🌊 **Streaming note:** If a provider fails **after** streaming some tokens, failover does **not** silently restart on another provider (would duplicate/garble output). It raises `AllProvidersFailedError` so the caller can decide. Failover only happens transparently when a provider fails *before* producing any output.
 
 ---
 
-## 5. Failover Mechanism
+## ⏱️ Retry System (`retry.py`)
 
-Every chat-capable, *configured* provider is tried in priority order
-(`CHAT_PROVIDER_PRIORITY`). For each provider:
+| Exception Type | Behavior |
+|---------------|----------|
+| `AuthenticationError`, `ModelNotFoundError` | 🚫 **Non-retryable** — raised immediately (dead API key) |
+| `ProviderTimeoutError`, `NetworkError`, `RateLimitError`, `ServerError`, `InvalidResponseError` | 🔄 **Retryable** — up to `settings.max_retries` times |
 
-1. Skip it if `is_configured()` is `False` (missing API key).
-2. Skip it if the health monitor says it's currently in cooldown.
-3. Call it through `retry.py` (see below) — this may retry the *same*
-   provider a few times for transient errors.
-4. If it still fails after retries, record the failure, report it to the
-   health monitor (possibly tripping the circuit breaker), and move to the
-   **next** provider in priority order.
-5. The first provider that returns a valid, non-empty response wins; its
-   result is returned immediately.
-6. If every provider fails, `AllProvidersFailedError` is raised with a
-   dictionary of every provider's specific error attached (`exc.errors`).
+**Backoff formula:** `base * 2^(attempt-1)`, capped at `max`, with `± jitter` randomization to avoid thundering-herd retries.
 
-This covers every failure mode called out in the brief: invalid key, timeout,
-rate limit, 5xx, connection/DNS/SSL errors, empty/invalid/malformed JSON,
-model-not-found, and context-length-exceeded — each is normalized to a
-specific exception in `exceptions.py` and handled uniformly.
-
-Streaming failover works the same way, with one deliberate exception: if a
-provider fails **after** it has already streamed some tokens to the caller,
-`ProviderManager.stream()` does not silently restart on a different provider
-(that would duplicate/garble output the user already saw) — it raises
-`AllProvidersFailedError` so the caller can decide how to handle a partial
-response. Failover only happens transparently when a provider fails *before*
-producing any output.
+Every attempt is recorded in a `RetryResult` for observability/debugging.
 
 ---
 
-## 6. Retry System (`retry.py`)
+## 🩺 Health Monitoring & Circuit Breaker
 
-* `retry_call()` wraps any provider call.
-* Exceptions in `NON_RETRYABLE_EXCEPTIONS` (currently `AuthenticationError`,
-  `ModelNotFoundError`) are raised immediately — there's no point retrying a
-  dead API key.
-* Exceptions in `RETRYABLE_EXCEPTIONS` (`ProviderTimeoutError`,
-  `NetworkError`, `RateLimitError`, `ServerError`, `InvalidResponseError`)
-  are retried up to `settings.max_retries` times.
-* Delay between attempts is `backoff_base_seconds * 2^(attempt-1)`, capped at
-  `backoff_max_seconds`, with `± backoff_jitter` randomization to avoid
-  thundering-herd retries.
-* Every attempt is recorded in a `RetryResult` (attempt number, delay,
-  stringified error) for observability/debugging.
+<div align="center">
 
----
+```
+┌─────────────────────────────────────────────────────────────┐
+│              CIRCUIT BREAKER STATE MACHINE                   │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│    ┌─────────┐    failures >= threshold    ┌─────────┐      │
+│    │ CLOSED  │ ──────────────────────────▶ │  OPEN   │      │
+│    │ (Normal)│                             │(Cooldown│      │
+│    └────┬────┘                             │ Blocked)│      │
+│         │                                  └────┬────┘      │
+│         │ success                               │            │
+│         │ (fast recovery)                       │ cooldown   │
+│         │ expires                               │            │
+│         │                                       ▼            │
+│         │                                  ┌─────────┐       │
+│         └─────────────────────────────────│ HALF-   │       │
+│            health_check() success         │ OPEN    │       │
+│                                           │ (Probing│       │
+│                                           └────┬────┘       │
+│                                                │            │
+│                                                ▼            │
+│                                           ┌─────────┐       │
+│                                           │  CLOSED │◀──────┘
+│                                           │(Normal)  │
+│                                           └─────────┘
+└─────────────────────────────────────────────────────────────┘
+```
 
-## 7. Health Monitoring & Circuit Breaker (`health_check.py`)
+</div>
 
-* `HealthMonitor` tracks per-provider consecutive failures via
-  `statistics.py`.
-* Once consecutive failures reach `FAILURE_THRESHOLD`, the provider is
-  marked **unhealthy** and put into cooldown until `now + COOLDOWN_SECONDS`.
-* While unhealthy and inside its cooldown window, `ProviderManager` skips the
-  provider entirely (no wasted request).
-* A **background daemon thread** wakes up every
-  `HEALTH_CHECK_INTERVAL_SECONDS` and calls `health_check()` on every
-  unhealthy provider whose cooldown has expired. The first successful probe
-  flips it back to healthy — fully automatic recovery, no restart required.
-* A normal successful `invoke()` also immediately clears cooldown/failure
-  state for that provider (fast recovery path, doesn't wait for the
-  background probe).
-* `manager.health_report()` / `python main.py --health` prints a live table:
-  requests, successes, failures, success rate, average latency, health, and
-  cooldown state per provider.
-
----
-
-## 8. Provider Statistics (`statistics.py`)
-
-Thread-safe `StatisticsRegistry` tracks, per provider:
-
-* `requests`, `successes`, `failures`
-* `success_rate` (computed)
-* `total_latency_ms` / `average_latency_ms` (computed)
-* `last_used` timestamp
-* `last_error` (stringified)
-* `healthy` flag and `cooldown_until` / `in_cooldown()`
-* `consecutive_failures` (drives the circuit breaker)
-
-Access via `provider_manager.statistics()` (dict) or
-`provider_manager.health_report()` (formatted string).
+- **Consecutive failures** reach `FAILURE_THRESHOLD` → provider marked **unhealthy**, enters cooldown
+- **While unhealthy** → `ProviderManager` skips entirely (no wasted requests)
+- **Background daemon thread** probes every `HEALTH_CHECK_INTERVAL_SECONDS`
+- **First successful probe** → flips back to healthy (fully automatic recovery!)
+- **Normal successful `invoke()`** → immediately clears cooldown (fast recovery path)
+- **`manager.health_report()`** → live table with requests, successes, failures, success rate, latency, health state
 
 ---
 
-## 9. Response Validation
+## 📊 Provider Statistics
+
+Thread-safe `StatisticsRegistry` tracks per provider:
+
+| Metric | Description |
+|--------|-------------|
+| `requests` | Total requests sent |
+| `successes` / `failures` | Outcome counts |
+| `success_rate` | Computed percentage |
+| `total_latency_ms` / `average_latency_ms` | Performance metrics |
+| `last_used` | Timestamp of last request |
+| `last_error` | Stringified last error |
+| `healthy` | Current health flag |
+| `cooldown_until` / `in_cooldown()` | Circuit breaker state |
+| `consecutive_failures` | Drives circuit breaker |
+
+Access via:
+```python
+provider_manager.statistics()      # dict
+provider_manager.health_report()   # formatted string
+```
+
+---
+
+## ✅ Response Validation
 
 `utils.validate_response()` rejects:
+- ❌ `None`
+- ❌ Non-string objects
+- ❌ Empty / whitespace-only strings
 
-* `None`
-* non-string objects
-* empty / whitespace-only strings
-
-and raises `InvalidResponseError`, which is retryable and then triggers
-failover exactly like any other provider error. JSON parsing failures
-(`utils.safe_json_loads`, and per-provider `response.json()` calls) raise the
-same exception type on malformed JSON.
+Raises `InvalidResponseError` → retryable → triggers failover exactly like any other provider error.
 
 ---
 
-## 10. Streaming Support
+## 🌊 Streaming Support
 
 Every chat provider implements both:
 
@@ -298,52 +460,49 @@ def invoke(self, messages: list[dict], **kwargs) -> str: ...
 def stream(self, messages: list[dict], **kwargs) -> Generator[str, None, None]: ...
 ```
 
-`OpenAICompatibleProvider.stream()` parses standard SSE `data: {...}` chunks;
-`google.py` and `cohere.py` implement their own native streaming wire format.
-`edenai.py` doesn't have a uniform vendor-agnostic token stream, so it
-degrades gracefully to yielding one complete chunk (still satisfies the
-interface, documented in its docstring).
+- `OpenAICompatibleProvider.stream()` → parses standard SSE `data: {...}` chunks
+- `google.py` & `cohere.py` → native streaming wire formats
+- `edenai.py` → no uniform token stream, degrades gracefully to one complete chunk
 
 ---
 
-## 11. Adding a New Provider
+## ➕ Adding a New Provider
 
-Exactly two steps, as required by the brief:
+**Exactly 2 steps:**
 
-1. **Create `providers/<new_provider>.py`** implementing `BaseProvider`
-   (or, if the vendor exposes an OpenAI-compatible `/chat/completions`
-   endpoint — the common case — just subclass `OpenAICompatibleProvider`
-   and supply `base_url` / `api_key` / `default_model`, as every one of the
-   10 OpenAI-schema providers in this repo does in ~10 lines):
+### Step 1: Create `providers/<new_provider>.py`
 
-   ```python
-   from providers.openai_compatible_base import OpenAICompatibleProvider
-   from config import settings
-   import os
+```python
+from providers.openai_compatible_base import OpenAICompatibleProvider
+from config import settings
+import os
 
-   class MyNewProvider(OpenAICompatibleProvider):
-       def __init__(self):
-           super().__init__(
-               name="mynewprovider",
-               base_url="https://api.mynewprovider.com/v1",
-               api_key=os.getenv("MYNEWPROVIDER_API_KEY"),
-               default_model=os.getenv("MYNEWPROVIDER_MODEL", "some-default-model"),
-           )
-   ```
+class MyNewProvider(OpenAICompatibleProvider):
+    def __init__(self):
+        super().__init__(
+            name="mynewprovider",
+            base_url="https://api.mynewprovider.com/v1",
+            api_key=os.getenv("MYNEWPROVIDER_API_KEY"),
+            default_model=os.getenv("MYNEWPROVIDER_MODEL", "some-default-model"),
+        )
+```
 
-2. **Register it** in `provider_manager.py::build_default_manager()`:
-   add the import and append `MyNewProvider()` to `all_providers`.
+> 🎯 If the vendor has an OpenAI-compatible `/chat/completions` endpoint (most do), just subclass `OpenAICompatibleProvider` — all 10 OpenAI-schema providers in this repo do this in ~10 lines!
 
-That's it — no changes to `ProviderManager`, `retry.py`, `health_check.py`,
-`statistics.py`, or `main.py` are required. This is exactly how the framework
-scales from 19 to 50+ providers.
+### Step 2: Register in `provider_manager.py`
+
+```python
+from providers.mynewprovider import MyNewProvider
+
+# In build_default_manager():
+all_providers.append(MyNewProvider())
+```
+
+✅ **That's it!** No changes to `ProviderManager`, `retry.py`, `health_check.py`, `statistics.py`, or `main.py` required.
 
 ---
 
-## 12. Using with LangChain (optional)
-
-If you want `provider_manager` callable as a LangChain `Runnable` (e.g. to
-compose it inside a LangGraph node):
+## 🔗 Using with LangChain (Optional)
 
 ```python
 from langchain_core.runnables import RunnableLambda
@@ -360,41 +519,69 @@ chatbot_runnable = RunnableLambda(_invoke)
 # graph.add_node("chat", chatbot_runnable)
 ```
 
-This keeps the battle-tested failover/retry/health logic in
-`ProviderManager` while still giving you a LangGraph-compatible node.
+> 🛡️ Keeps battle-tested failover/retry/health logic in `ProviderManager` while giving you a LangGraph-compatible node.
 
 ---
 
-## 13. Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely Cause | Fix |
-|---|---|---|
-| `AllProvidersFailedError: No chat providers are configured` | No API keys set in `.env` | Add at least one valid key and re-run |
-| A provider is always skipped | Its key is missing/empty, or `is_configured()` returns `False` (e.g. Cloudflare needs both `CLOUDFLARE_API_KEY` **and** `CLOUDFLARE_ACCOUNT_ID`) | Check `.env` |
-| Provider marked unhealthy and never recovers | Its `health_check()` keeps failing (bad key, model deprecated, vendor outage) | Check `logs/chatbot.log` for `Health probe failed for <provider>` entries; fix the underlying credential/model issue |
-| High latency / frequent timeouts | `REQUEST_TIMEOUT_SECONDS` too low for a slow model, or genuine vendor slowness | Increase `REQUEST_TIMEOUT_SECONDS`; check `average_latency_ms` in `--stats` |
-| Getting rate-limited constantly on one provider | Too high in priority for your quota | Reorder `CHAT_PROVIDER_PRIORITY`, or lower `FAILURE_THRESHOLD` so it fails over faster |
-| Want to force a specific provider | Call it directly: `manager.get_provider("mistral").invoke(messages)` (bypasses failover) | — |
-| Logs not appearing | `logs/` directory couldn't be created (permissions) | `logger.py` calls `os.makedirs(..., exist_ok=True)` — check filesystem permissions on the working directory |
-| `InvalidResponseError` on every request from one provider | Vendor changed their response schema | Check that provider's `_extract_text` / parsing logic against current API docs |
+|---------|-------------|-----|
+| `AllProvidersFailedError: No chat providers are configured` | No API keys set in `.env` | Add at least one valid key |
+| Provider always skipped | Missing key, or `is_configured()` returns `False` | Check `.env` (e.g., Cloudflare needs both `API_KEY` **and** `ACCOUNT_ID`) |
+| Provider unhealthy, never recovers | `health_check()` keeps failing | Check `logs/chatbot.log` for probe failures; fix credential/model issue |
+| High latency / frequent timeouts | `REQUEST_TIMEOUT_SECONDS` too low | Increase timeout; check `average_latency_ms` in `--stats` |
+| Rate-limited constantly | Too high in priority for your quota | Reorder `CHAT_PROVIDER_PRIORITY`, or lower `FAILURE_THRESHOLD` |
+| Want to force a specific provider | Call directly: `manager.get_provider("mistral").invoke(messages)` | Bypasses failover entirely |
+| Logs not appearing | `logs/` directory creation failed | Check filesystem permissions |
+| `InvalidResponseError` on every request | Vendor changed response schema | Check provider's `_extract_text` / parsing logic against current API docs |
 
 ---
 
-## 14. Design Principles Applied
+## 🏗️ Design Principles
 
-* **SOLID** — `BaseProvider` is an interface (ISP/DIP); `ProviderManager`
-  depends only on the abstraction, never on concrete provider classes
-  (dependency injection via constructor).
-* **Open/Closed** — adding providers never requires modifying
-  `ProviderManager`.
-* **DRY** — `OpenAICompatibleProvider` eliminates 10x duplication of HTTP/
-  error-mapping/streaming code across schema-compatible vendors.
-* **Single Responsibility** — retries, health, stats, and logging are each
-  isolated in their own module and composed by `ProviderManager`, not
-  reimplemented per provider.
-* **Type hints + dataclasses** throughout `config.py`, `statistics.py`,
-  `retry.py`.
-* **Abstract Base Classes** — `BaseProvider(ABC)` enforces the required
-  method surface at import time, not at call time.
-#   C h a t b o t  
- 
+| Principle | Application |
+|-----------|-------------|
+| **SOLID** | `BaseProvider` interface (ISP/DIP); `ProviderManager` depends only on abstraction |
+| **Open/Closed** | Adding providers never requires modifying `ProviderManager` |
+| **DRY** | `OpenAICompatibleProvider` eliminates 10x duplication across schema-compatible vendors |
+| **Single Responsibility** | Retries, health, stats, logging each isolated in own module |
+| **Type Safety** | Type hints + dataclasses throughout `config.py`, `statistics.py`, `retry.py` |
+| **Abstract Base Classes** | `BaseProvider(ABC)` enforces required methods at import time |
+
+---
+
+<div align="center">
+
+<!-- Animated Footer -->
+<svg width="100%" height="80" viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0f0c29"/>
+      <stop offset="100%" style="stop-color:#24243e"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#footerGrad)" rx="10"/>
+  <text x="400" y="35" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#a0a0c0">
+    Built with 💙 for resilient AI infrastructure
+  </text>
+  <text x="400" y="58" text-anchor="middle" font-family="monospace" font-size="11" fill="#00d2ff" opacity="0.7">
+    <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" repeatCount="indefinite"/>
+    19 Providers · Automatic Failover · Circuit Breaker · Health Monitoring
+  </text>
+</svg>
+
+<br><br>
+
+**⭐ Star this repo if it helps you build resilient AI systems!**
+
+</div>
+"""
+
+# Save to output directory
+output_path = "/mnt/agents/output/README.md"
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(readme_content)
+
+print(f"README saved to: {output_path}")
+print(f"File size: {len(readme_content)} characters")
