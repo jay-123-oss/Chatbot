@@ -39,25 +39,31 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+import os
 from dotenv import load_dotenv
 from exceptions import AllProvidersFailedError
 from logger import get_logger
 from provider_manager import ProviderManager, build_default_manager
-from psycopg_pool import ConnectionPool
 from langgraph.checkpoint.postgres import PostgresSaver
-import psycopg
 
 load_dotenv()  # Load environment variables from .env file
-# Database connection string for the local PostgreSQL checkpointer.
-DB_URI = "DB_URI"
-
-# Open a persistent PostgreSQL connection used by the LangGraph checkpointer.
-conn = psycopg.connect(
-    DB_URI,
-    autocommit=True,
-)
 
 logger = get_logger("main")
+
+
+def _get_checkpointer():
+    """Attempt PostgreSQL checkpointer connection; fall back to in-memory MemorySaver if unavailable."""
+    db_uri = os.getenv("POSTGRES_DB_URI", os.getenv("DB_URI", ""))
+    if db_uri and db_uri != "DB_URI":
+        try:
+            import psycopg
+            conn = psycopg.connect(db_uri, autocommit=True)
+            checkpointer = PostgresSaver(conn)
+            checkpointer.setup()
+            return checkpointer
+        except Exception as exc:
+            logger.warning("PostgreSQL checkpointer unavailable (%s). Falling back to MemorySaver.", exc)
+    return MemorySaver()
 
 # Map LangChain message types <-> the plain role/content dicts every
 # provider in this framework expects.
@@ -121,7 +127,6 @@ def build_chat_graph(manager: ProviderManager):
             # Standard mode: invoke ProviderManager.invoke() and wait for the
             # full response before returning it to the graph.
             text = chat_runnable.invoke(provider_messages)
-        print(stream_enabled)
         return {"messages": [AIMessage(content=text)]}
 
     builder = StateGraph(ChatState)
@@ -129,11 +134,8 @@ def build_chat_graph(manager: ProviderManager):
     builder.add_edge(START, "chat")
     builder.add_edge("chat", END)
 
-    # PostgreSQL Checkpointer
-    checkpointer = PostgresSaver(conn)
-
-    # First run only - creates required tables
-    checkpointer.setup()
+    # Checkpointer (PostgreSQL if DB_URI is set, else MemorySaver)
+    checkpointer = _get_checkpointer()
 
     return builder.compile(checkpointer=checkpointer)
 
