@@ -50,6 +50,7 @@ def _env_list(name: str, default: list[str]) -> list[str]:
 class ProviderCredentials:
     """Container for every provider's API key / secret, loaded from env."""
 
+    groq: str | None = field(default_factory=lambda: os.getenv("GROQ_API_KEY"))
     google: str | None = field(default_factory=lambda: os.getenv("GOOGLE_API_KEY"))
     openrouter: str | None = field(default_factory=lambda: os.getenv("OPENROUTER_API_KEY"))
     cohere: str | None = field(default_factory=lambda: os.getenv("COHERE_API_KEY"))
@@ -106,7 +107,7 @@ class Settings:
         default_factory=lambda: _env_list(
             "CHAT_PROVIDER_PRIORITY",
             [
-                "google", "openrouter", "mistral", "fireworks", "sambanova",
+                "groq", "google", "openrouter", "mistral", "fireworks", "sambanova",
                 "nvidia", "deepinfra", "novita", "chutes", "cohere",
                 "cloudflare", "baseten", "bigmodel", "llm7", "edenai",
             ],

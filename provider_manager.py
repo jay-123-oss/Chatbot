@@ -227,6 +227,7 @@ def build_default_manager() -> ProviderManager:
     from providers.fal import FalProvider
     from providers.fireworks import FireworksProvider
     from providers.google import GoogleProvider
+    from providers.groq import GroqProvider
     from providers.llm7 import LLM7Provider
     from providers.mistral import MistralProvider
     from providers.novita import NovitaProvider
@@ -237,6 +238,7 @@ def build_default_manager() -> ProviderManager:
     from providers.stability import StabilityProvider
 
     all_providers: list[BaseProvider] = [
+        GroqProvider(),
         GoogleProvider(),
         OpenRouterProvider(),
         CohereProvider(),

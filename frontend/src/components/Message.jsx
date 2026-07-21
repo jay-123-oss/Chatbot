@@ -2,194 +2,69 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-
 export default function Message({ message }) {
-
-
-    const [copied,setCopied] = useState(false);
-
-
+    const [copied, setCopied] = useState(false);
     const isUser = message.role === "user";
 
-
-
-    async function copyMessage(){
-
-
-        await navigator.clipboard.writeText(
-            message.text || ""
-        );
-
-
+    async function copyMessage() {
+        if (!message.text) return;
+        await navigator.clipboard.writeText(message.text);
         setCopied(true);
-
-
-        setTimeout(()=>{
-
+        setTimeout(() => {
             setCopied(false);
-
-        },1500);
-
+        }, 1500);
     }
 
-
-
-
-
     return (
-
-        <div
-            className={
-                isUser
-                ?
-                "message-row user"
-                :
-                "message-row assistant"
-            }
-        >
-
-
-            {
-                !isUser &&
-                (
-                    <div className="message-avatar">
-                        🤖
-                    </div>
-                )
-            }
-
-
-
-            <div className="message-content">
-
-
-                <div className="message-bubble">
-
-
-                    <ReactMarkdown
-
-                        remarkPlugins={[
-                            remarkGfm
-                        ]}
-
-
-                        components={{
-
-                            code({
-                                inline,
-                                className,
-                                children,
-                                ...props
-                            }){
-
-
-                                if(inline){
-
-                                    return (
-
-                                        <code
-                                            className="inline-code"
-                                            {...props}
-                                        >
-
-                                            {children}
-
-                                        </code>
-
-                                    )
-
-                                }
-
-
-                                return (
-
-                                    <pre className="code-block">
-
-                                        <code
-                                            className={className}
-                                        >
-
-                                            {children}
-
-                                        </code>
-
-                                    </pre>
-
-                                )
-
-                            }
-
-
-                        }}
-
-                    >
-
-                        {message.text || ""}
-
-                    </ReactMarkdown>
-
-
-                </div>
-
-
-
-                {
-                    !isUser &&
-                    (
-
-                    <div className="message-actions">
-
-
-                        <button
-                            onClick={copyMessage}
-                        >
-
-                            {
-                                copied
-                                ?
-                                "✓ Copied"
-                                :
-                                "📋 Copy"
-                            }
-
-                        </button>
-
-
-
-                        <button>
-
-                            🔄 Regenerate
-
-                        </button>
-
-
-                    </div>
-
-                    )
-                }
-
-
+        <div className={`message-row ${isUser ? "user" : "assistant"}`}>
+            <div className="message-avatar">
+                {isUser ? "👤" : "⚡"}
             </div>
 
+            <div className="message-content">
+                <div className="message-bubble">
+                    <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                            code({ inline, className, children, ...props }) {
+                                if (inline) {
+                                    return (
+                                        <code className="inline-code" {...props}>
+                                            {children}
+                                        </code>
+                                    );
+                                }
 
+                                const match = /language-(\w+)/.exec(className || "");
+                                const language = match ? match[1] : "code";
 
-            {
-                isUser &&
-                (
+                                return (
+                                    <div className="code-block-wrapper">
+                                        <div className="code-block-header">
+                                            <span>{language}</span>
+                                        </div>
+                                        <pre className="code-block">
+                                            <code className={className} {...props}>
+                                                {children}
+                                            </code>
+                                        </pre>
+                                    </div>
+                                );
+                            },
+                        }}
+                    >
+                        {message.text || (isUser ? "" : "...")}
+                    </ReactMarkdown>
+                </div>
 
-                    <div className="message-avatar user-avatar">
-
-                        👤
-
+                {!isUser && message.text && (
+                    <div className="message-actions">
+                        <button className="action-btn" onClick={copyMessage}>
+                            {copied ? "✓ Copied" : "📋 Copy"}
+                        </button>
                     </div>
-
-                )
-            }
-
-
-
+                )}
+            </div>
         </div>
-
     );
-
 }

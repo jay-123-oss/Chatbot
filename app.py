@@ -99,34 +99,31 @@ def stats() -> dict:
     return manager.statistics()
 
 
-def _sse_stream(messages: list[dict], provider_name: Optional[str] = None):
+import json
 
+def _sse_stream(messages: list[dict], provider_name: Optional[str] = None):
     if manager is None:
-        yield "data: Provider manager not initialized\n\n"
+        yield f"data: {json.dumps({'error': 'Provider manager not initialized'})}\n\n"
+        yield "data: [DONE]\n\n"
         return
 
     try:
-
         if provider_name:
             provider = manager.get_provider(provider_name)
-
             if provider is None:
-                yield "data: Provider not found\n\n"
+                yield f"data: {json.dumps({'error': 'Provider not found'})}\n\n"
+                yield "data: [DONE]\n\n"
                 return
-
             stream_source = provider.stream(messages)
-
         else:
             stream_source = manager.stream(messages)
 
-
         for chunk in stream_source:
-            yield f"data: {chunk}\n\n"
-
+            if chunk:
+                yield f"data: {json.dumps(chunk)}\n\n"
 
     except Exception as e:
-        yield f"data: ERROR: {str(e)}\n\n"
-
+        yield f"data: {json.dumps({'error': str(e)})}\n\n"
 
     finally:
         yield "data: [DONE]\n\n"
